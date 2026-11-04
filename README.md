@@ -1,59 +1,54 @@
-<<<<<<< HEAD
-# Ollama Python Examples
+# Ollama and LangChain Python Examples
 
-Small command-line examples that run prompts through a locally hosted Ollama model. The scripts use `llama3.2:latest`.
+Small Python examples for running prompts and interactive chats with a locally hosted Ollama model. The examples use `llama3.2:latest` by default.
 
 ## Requirements
 
 - Python 3
-- [Ollama](https://ollama.com/) installed and running
+- [Ollama](https://ollama.com/) installed
 - The `llama3.2:latest` model downloaded in Ollama
-- The Python `ollama` package
 
 ## Setup
 
-Pull the model and install the Python package:
+From the project directory, create and activate a virtual environment, then install the dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install ollama langchain-ollama
+```
+
+Download the model:
 
 ```bash
 ollama pull llama3.2:latest
-python -m pip install ollama
 ```
 
-Make sure the Ollama service is running before starting a script. If Ollama is not already running as a background service, start it in a separate terminal:
+Make sure the Ollama service is running before starting an example. If it is not already running, start it in a separate terminal:
 
 ```bash
 ollama serve
 ```
 
-## Run
+## Examples
 
-From this directory, run any example with Python:
+Run commands from the project directory with the virtual environment activated:
 
-```bash
-python chatbot.py
-```
-
-### Interactive chatbot
-
-`chatbot.py` starts a conversation with a friendly assistant and retains the conversation history for the current run. Enter a message at the `You:` prompt. Type `exit`, `quit`, or `bye` to end the chat.
-
-### Other examples
-
-- `first ai program.py` asks for one prompt and prints a generated response.
-- `roles.py` asks for one prompt and sends it to the model with a strict-father system role.
-
-Run the single-prompt examples with quotes around the filename:
-
-```bash
-python "first ai program.py"
-python roles.py
-```
-
-## Project files
-
-| File | Description |
+| Command | Description |
 | --- | --- |
-| `chatbot.py` | Interactive chat with conversation history |
-| `first ai program.py` | Single prompt using Ollama text generation |
-| `roles.py` | Single prompt using a system role and chat completion |
+| `python chatbot.py` | Interactive Ollama chat that keeps conversation history for the current run |
+| `python langchain_chatbot.py` | Interactive chat using LangChain's Ollama integration, with conversation history |
+| `python langchain_intro.py` | Sends a single question to the model through LangChain |
+| `python prompt.py` | Demonstrates system prompts, task prompts, constraints, formatting, and examples |
+| `python "first ai program.py"` | Sends a fixed prompt using Ollama text generation |
+| `python roles.py` | Prompts for input and sends it as a user message with a system role |
 
+In either interactive chatbot, type `exit`, `quit`, or `bye` to end the chat.
+
+## Changing the model
+
+The examples currently set the model name in their source code. To use another Ollama model, pull it first and update the `model_name` value in the example:
+
+```bash
+ollama pull <model-name>
+```
